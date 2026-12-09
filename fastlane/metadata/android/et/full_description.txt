@@ -1,0 +1,9 @@
+Léon ehk veebiaadresside puhastaja eemaldab enne jagamist võrguaadressidest jälgimisega seotud ja muud mittevajalikud parameetrid. Selle kasutamine on lihtne, kuna rakendus on lõimitud Androidi standardse jagamismehhanismiga.
+
+Léon töötab Android 7.0 ja uuemate versioonidega, on avatud lähtekoodiga ning ei sisalda mingeid jälgimis- ega reklaamiraamistikke. Léon ei kogu sinu kohta mingeid andmeid. Léon töötab võrguühenduseta; lühilinkide sisu tuvastamine on valikuline, vaikimisi välja lülitatud ning rakendus võtab ühendust ainult selle teenusega, mis lühilingi algselt koostas.
+
+Jälgimisparameetrite eemaldamise eelised on:
+
+* Kaitseb nii sinu kui ka saaja privaatsust
+* Parandab linkide loetavust
+* Säästab tähemärke (näiteks piiratud pikkusega veebiteenuste sõnumites)
