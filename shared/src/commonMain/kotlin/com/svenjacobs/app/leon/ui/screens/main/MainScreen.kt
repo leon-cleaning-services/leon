@@ -23,7 +23,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalGridApi
 import androidx.compose.foundation.layout.Grid
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -487,7 +486,6 @@ internal fun ShortLinkHintCard(onEnableClick: () -> Unit, modifier: Modifier = M
     }
 }
 
-@OptIn(ExperimentalGridApi::class)
 @Composable
 private fun ActionsSection(
     result: Result.Success,
@@ -645,7 +643,6 @@ private fun SwitchRow(
     }
 }
 
-@OptIn(ExperimentalGridApi::class)
 @Composable
 fun HowToBody(
     onImportFromClipboardClick: () -> Unit,
