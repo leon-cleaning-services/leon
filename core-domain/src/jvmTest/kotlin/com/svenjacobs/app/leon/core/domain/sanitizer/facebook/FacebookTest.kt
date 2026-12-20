@@ -27,6 +27,13 @@ class FacebookTest :
         {
             "clean" should
                 {
+                    "clean the target of a resolved share link" {
+                        clean(
+                            "https://www.facebook.com/reel/1443665690804917/?rdid=placeholder" +
+                                "&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2Fr%2F1EvKXLh5Ep%2F",
+                        ) shouldBe "https://www.facebook.com/reel/1443665690804917/"
+                    }
+
                     "clean facebook.com reel URLs" {
                         clean(
                             "https://www.facebook.com/reel/1242384407160280?sfnsn=scwspmo",
@@ -41,6 +48,24 @@ class FacebookTest :
                         ) shouldBe
                             "https://m.facebook.com/story.php?story_fbid=pfbid0HqS6zLZvNrQt6ACvjv" +
                                 "3hKq6khpVse437nWSq2jBifKRD5sVH2XRLC3zz8aA7TKkWl&id=4"
+                    }
+
+                    "keep the video of a watch URL" {
+                        clean(
+                            "https://www.facebook.com/watch/?v=1443665690804917&rdid=placeholder&mibextid=x",
+                        ) shouldBe "https://www.facebook.com/watch/?v=1443665690804917"
+                    }
+
+                    "keep the photo and its album of a photo URL" {
+                        clean(
+                            "https://www.facebook.com/photo/?fbid=1234567890&set=a.987654321&rdid=placeholder",
+                        ) shouldBe "https://www.facebook.com/photo/?fbid=1234567890&set=a.987654321"
+                    }
+
+                    "keep the album of an album URL" {
+                        clean(
+                            "https://www.facebook.com/media/set/?set=a.987654321&type=3&rdid=placeholder",
+                        ) shouldBe "https://www.facebook.com/media/set/?set=a.987654321"
                     }
                 }
 

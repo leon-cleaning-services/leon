@@ -42,9 +42,10 @@ internal const val TIMEOUT_MILLIS = 5_000L
  *   its tracking parameters, and download the whole page.
  * - A non-2xx status is an answer to look at, not an exception.
  * - There are no cookies, no logging and no default headers. The engine sends Ktor's default
- *   `User-Agent: Ktor client`, which every short link host in the catalog answers with the same
- *   redirect as a browser does (checked with curl against TikTok, Amazon, Reddit, Google Maps,
- *   Lazada and Xiaohongshu), so there is no reason to pretend to be a browser.
+ *   `User-Agent: Ktor client`, which every short link host in the catalog answers with a redirect
+ *   (checked with curl against TikTok, Amazon, Reddit, Google Maps, Lazada, Xiaohongshu, Facebook
+ *   and Instagram). Do not pretend to be a browser: Facebook and Instagram answer one with an error
+ *   or a web page instead of a redirect.
  */
 internal fun HttpClientConfig<*>.configureDefaults() {
     followRedirects = false

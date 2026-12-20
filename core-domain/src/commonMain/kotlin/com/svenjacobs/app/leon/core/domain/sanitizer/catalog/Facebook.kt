@@ -37,7 +37,12 @@ val Facebook =
     Sanitizer(
         id = SanitizerId("facebook_com"),
         name = "Facebook.com",
-        rules = persistentListOf(Rule.RemoveParameters("(id|story_fbid)", negate = true)),
+        // Everything but the parameters which identify the content: "story_fbid" and "id" a post,
+        // "v" a video (/watch/), "fbid" a photo (/photo/) and "set" an album (/media/set/).
+        rules =
+            persistentListOf(
+                Rule.RemoveParameters("fbid|id|set|story_fbid|v", negate = true),
+            ),
         match = persistentListOf(Match(HostMatch.Pattern("(?:m\\.)?facebook\\.com"))),
     )
 
@@ -56,5 +61,19 @@ val FacebookRedirect =
             persistentListOf(
                 Match(HostMatch.Subdomains("facebook.com"), pathPrefix = "/l.php"),
                 Match(HostMatch.Subdomains("facebook.com"), pathPrefix = "/flx/warn"),
+            ),
+    )
+
+val FacebookShortLink =
+    Sanitizer(
+        id = SanitizerId("facebook_short_link"),
+        name = "Facebook Short Link",
+        // The share links of the Facebook app: /share/<code>, or /share/<type>/<code> with a single
+        // letter for the type, such as "r" for a reel, "v" for a video and "p" for a post. A code
+        // is never a single character, which keeps a bare /share/r/ from passing as the code "r".
+        rules = persistentListOf(Rule.Resolve("/share/(?:[a-z]/)?[A-Za-z0-9_-]{2,}/?")),
+        match =
+            persistentListOf(
+                Match(HostMatch.Pattern("(?:m\\.)?facebook\\.com"), pathPrefix = "/share/"),
             ),
     )
