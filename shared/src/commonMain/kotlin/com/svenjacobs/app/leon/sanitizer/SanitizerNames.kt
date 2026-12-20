@@ -57,9 +57,11 @@ private val TRANSLATED_NAMES: Map<SanitizerId, TranslatedName> =
             TranslatedName(Res.string.sanitizer_bluesky_redirect_name),
         SanitizerId("empty_parameters") to
             TranslatedName(Res.string.sanitizer_empty_parameters_name),
+        SanitizerId("facebook_short_link") to shortLink("Facebook"),
         SanitizerId("google_maps_short_link") to shortLink("Google Maps"),
         SanitizerId("google_search") to TranslatedName(Res.string.sanitizer_google_search_name),
         SanitizerId("google_short_link") to shortLink("Google"),
+        SanitizerId("instagram_short_link") to shortLink("Instagram"),
         SanitizerId("lazada_short_link") to shortLink("Lazada"),
         SanitizerId("mydealz_parameters") to
             TranslatedName(Res.string.sanitizer_mydealz_parameters_name),

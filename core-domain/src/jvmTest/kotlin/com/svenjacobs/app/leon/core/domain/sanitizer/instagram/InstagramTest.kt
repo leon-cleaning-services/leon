@@ -27,6 +27,15 @@ class InstagramTest :
         {
             "clean" should
                 {
+                    "remove \"bqrl\" parameter" {
+                        val result =
+                            clean(
+                                "https://www.instagram.com/p/Dgg1SwnAlWK/?bqrl=MWM4b25nenZidXYwbw%3D%3D",
+                            )
+
+                        result shouldBe "https://www.instagram.com/p/Dgg1SwnAlWK/"
+                    }
+
                     "remove \"igsh\" parameter" {
                         val result =
                             clean("https://www.instagram.com/reel/Ceeg-VgI4yF/?igsh=YmMyMTA2M2Y=")

@@ -28,6 +28,20 @@ val Instagram =
     Sanitizer(
         id = SanitizerId("instagram"),
         name = "Instagram",
-        rules = persistentListOf(Rule.RemoveParameters("igsh|igsi|rpxt|stkn")),
+        rules = persistentListOf(Rule.RemoveParameters("bqrl|igsh|igsi|rpxt|stkn")),
         match = persistentListOf(Match(HostMatch.Domain("instagram.com"))),
+    )
+
+val InstagramShortLink =
+    Sanitizer(
+        id = SanitizerId("instagram_short_link"),
+        name = "Instagram Short Link",
+        // The share links of the Instagram app: /share/<code>, /share/p/<code> and
+        // /share/reel/<code>. The lookahead keeps a bare /share/reel/ from passing as the code
+        // "reel".
+        rules =
+            persistentListOf(
+                Rule.Resolve("/share/(?:(?:p|reel)/)?(?!reel/?$)[A-Za-z0-9_-]{2,}/?"),
+            ),
+        match = persistentListOf(Match(HostMatch.Domain("instagram.com"), pathPrefix = "/share/")),
     )
