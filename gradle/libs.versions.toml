@@ -1,5 +1,5 @@
 [versions]
-android-compose-screenshot = "0.0.1-alpha17"
+android-compose-screenshot = "0.0.1-alpha18"
 android-gradle-plugin = "9.5.3"
 androidx-activity = "1.13.0"
 androidx-compose-bom = "2026.12.00" # https://developer.android.com/jetpack/compose/bom/bom-mapping
