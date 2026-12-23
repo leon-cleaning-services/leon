@@ -1,0 +1,9 @@
+Léon - Pembersih URL menghapus parameter pelacakan dan parameter usang lainnya dari sebuah Link/URL sebelum dibagikan. Penggunaannya sederhana, terintegrasi dengan mekanisme berbagi standar Android.
+
+Léon berjalan di Android 7.0 dan versi yang lebih baru, bersifat open source, dan tidak mengandung kerangka kerja pelacakan atau periklanan apa pun. Léon tidak mengumpulkan data apa pun tentang Anda. Léon berfungsi secara offline; proses penukaran tautan singkat bersifat opsional, dinonaktifkan secara default, dan hanya menghubungi layanan yang membuat tautan sigkat tersebut.
+
+Manfaat menghapus parameter pelacakan adalah:
+
+* Melindungi privasi Anda dan penerima
+* Meningkatkan keterbacaan tautan
+* Menghemat karakter (misalnya dalam Tweet)
